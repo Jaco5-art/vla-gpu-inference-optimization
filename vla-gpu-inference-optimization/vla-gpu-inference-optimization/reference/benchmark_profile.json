@@ -1,0 +1,25 @@
+{
+  "title": "RTX 2060 6 GB SmolVLA / LIBERO benchmark profile",
+  "publication": "When Faster VLA Deployment Changes Closed-Loop Behavior: Task Success-Latency Analysis of SmolVLA Across PyTorch and ONNX Variants",
+  "paper_url": "https://arxiv.org/abs/2609.14146",
+  "source_repo": "https://github.com/rafiqul713/smolvla-libero-onnx",
+  "hardware": "NVIDIA RTX 2060 6GB",
+  "seed": 42,
+  "main_protocol": {"episodes_per_suite": 100, "episodes_per_task": 10, "batch_size": 1,
+    "pytorch_amp": {"spatial_success_pct": 70.0, "object_success_pct": 88.0, "tether_harness_p99_ms": 1181},
+    "onnx_width16": {"spatial_success_pct": 41.0, "object_success_pct": 89.0,
+      "tether_harness_p99_ms": 601, "uniform_ort_p99_ms": 583.6},
+    "onnx_width24": {"spatial_success_pct": 75.0, "object_success_pct": 90.0,
+      "uniform_ort_p99_ms": 587.7},
+    "onnx_width32": {"spatial_success_pct": 71.0, "object_success_pct": 87.0,
+      "uniform_ort_p99_ms": 591.3}
+  },
+  "paired_protocol": {"episodes_per_suite": 300, "episodes_per_task": 30,
+    "onnx_configuration": "static language width 16",
+    "pytorch_amp": {"spatial_success_pct": 56.7, "object_success_pct": 73.3},
+    "onnx_cuda": {"spatial_success_pct": 33.0, "object_success_pct": 74.0}
+  },
+  "graph_audit": {"requested_fp16_and_int8_exports": "FP32 monolithic computational graphs",
+    "actual_int8_quantization": false},
+  "measurement_note": "Uniform ORT latency and Tether inspect latency are separate harnesses. Different closed-loop evaluation protocols are not directly interchangeable."
+}

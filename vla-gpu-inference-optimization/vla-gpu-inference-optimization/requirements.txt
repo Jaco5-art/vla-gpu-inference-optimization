@@ -1,0 +1,9 @@
+# Evaluation environment (Python 3.12 on Linux/WSL2).
+# Install the matching CUDA-enabled PyTorch wheel according to docs/ENVIRONMENT.md.
+# LeRobot 0.6.1 can impose a newer torch requirement than the original paper's pin.
+-e .
+lerobot[smolvla,libero,evaluation]==0.6.1
+mujoco==3.3.2
+onnx>=1.17,<2
+onnxruntime-gpu==1.22.0
+pytest>=8,<10

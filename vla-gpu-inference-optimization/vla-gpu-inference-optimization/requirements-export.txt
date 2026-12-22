@@ -1,0 +1,7 @@
+# Separate environment for the Tether 0.12.0 export path (Python 3.12).
+# Resolve PyTorch / LeRobot constraints in this environment independently.
+-e .
+fastcrest-tether[monolithic,onnx,lerobot]==0.12.0
+onnx>=1.17,<2
+onnxruntime-gpu==1.22.0
+pytest>=8,<10

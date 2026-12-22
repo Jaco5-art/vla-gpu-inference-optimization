@@ -1,0 +1,16 @@
+{
+  "model": "HuggingFaceVLA/smolvla_libero",
+  "device": "cuda",
+  "seed": 42,
+  "batch_size": 1,
+  "libero_suites": ["libero_spatial", "libero_object"],
+  "episodes_per_task": 10,
+  "paired_episodes_per_task": 30,
+  "n_action_steps": 1,
+  "flow_denoising_steps": 10,
+  "token_widths": [16, 24, 32],
+  "gpu_benchmark": {"warmup": 50, "iterations": 1000},
+  "onnx_export": {"opset": 19, "precision": "fp32_monolithic"},
+  "checkpoint": "HuggingFaceVLA/smolvla_libero",
+  "hardware_reference": "RTX 2060 6 GB"
+}
